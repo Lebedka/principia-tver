@@ -140,7 +140,8 @@
 
         @media (max-width: 900px) {
             .author-block { grid-template-columns: 1fr; padding: 30px; }
-            .author-photo-placeholder { height: 300px; position: relative; top: 0; }
+            /* Отключаем прилипание для фото на мобильных и добавляем отступ снизу */
+            .author-block img { position: static !important; margin-bottom: 20px; height: auto; max-height: 400px; }
         }
         @media (max-width: 768px) {
             .hero { padding: 80px 0 100px 0; }
@@ -298,7 +299,7 @@
     <section id="about">
         <div class="container">
             <div class="author-block">
-                <img src="director.jpg" alt="Екатерина Лебедева" style="width: 100%; height: auto; border-radius: 20px; object-fit: cover; box-shadow: 0 10px 30px rgba(0,0,0,0.1); position: sticky; top: 160px;">
+               <img src="director.jpg" alt="Екатерина Лебедева" style="width: 100%; height: auto; border-radius: 20px; object-fit: cover; box-shadow: 0 10px 30px rgba(0,0,0,0.1); position: sticky; top: 160px; margin-bottom: 30px;">
                 <div>
                     <h2>Руководитель студии</h2>
                     <p>Екатерина Сергеевна Лебедева, <br> кандидат физико-математических наук</p>
