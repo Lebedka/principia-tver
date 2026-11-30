@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Принципия — студия математики и логики для детей в Твери</title>
+    <meta name="description" content="Авторская студия математики и логики «Принципия» в Твери для детей 1–5 классов. Занимательная и олимпиадная математика, логические игры и головоломки. Первое пробное занятие со скидкой 50%.">
+    <meta name="theme-color" content="#5B3FD6">
+    <style>
+        :root {
+            --primary: #5B3FD6;
+            --primary-light: #EDE9FE;
+            --text-dark: #1A1721;
+            --text-gray: #6B6875;
+            --bg-light: #FDFCFE;
+            --white: #FFFFFF;
+            --font-main: 'Helvetica Neue', Arial, sans-serif;
+            --font-heading: 'Georgia', serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .math-bg {
+            background-image: 
+                linear-gradient(rgba(91, 63, 214, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(91, 63, 214, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* --- МАТЕМАТИЧЕСКИЕ ФИГУРЫ НА ФОНЕ --- */
+        .math-shape {
+            position: absolute;
+            z-index: 0; 
+            opacity: 0.08; 
+            pointer-events: none; 
+        }
+
+        .shape-circle {
+            width: 300px; height: 300px;
+            border: 4px solid var(--primary);
+            border-radius: 50%;
+        }
+        
+        .shape-circle-filled {
+            width: 250px; height: 250px;
+            background-color: var(--primary);
+            border-radius: 50%;
+        }
+        
+        .shape-triangle-filled {
+            width: 0; height: 0;
+            border-left: 120px solid transparent;
+            border-right: 120px solid transparent;
+            border-bottom: 200px solid var(--primary);
+        }
+        
+        .shape-square-filled {
+            width: 120px; height: 120px;
+            background-color: var(--primary);
+        }
+
+        h1, h2, h3 { font-family: var(--font-heading); font-weight: normal; color: var(--text-dark); line-height: 1.3; }
+        h1 { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 1.5rem; position: relative; z-index: 1; }
+        h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 1.5rem; position: relative; z-index: 1; }
+        h3 { font-size: 1.4rem; margin-bottom: 1rem; color: var(--primary); }
+        p { margin-bottom: 1rem; color: var(--text-gray); font-size: 1.1rem; position: relative; z-index: 1; }
+        strong { color: var(--text-dark); }
+        
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 2; }
+        section { padding: 80px 0; position: relative; overflow: hidden; }
+
+        /* --- ШАПКА С ВАШИМ ЛОГОТИПОМ --- */
+        header { padding: 10px 0; background: var(--white); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; }
+          .logo-svg { 
+            height: 160px; /* Делаем сам логотип еще чуть больше */
+            width: auto; 
+            display: block; 
+            margin: -40px 0; /* Магия: отрицательные отступы съедают пустоту сверху и снизу */
+        }
+        @media (max-width: 768px) { 
+            .logo-svg { 
+                height: 110px; 
+                margin: -25px 0; 
+            } 
+        }
+
+        /* --- КНОПКИ --- */
+        .btn {
+            display: inline-block; background-color: var(--primary); color: var(--white);
+            padding: 15px 30px; border-radius: 30px; text-decoration: none;
+            font-weight: bold; font-size: 1.1rem; transition: all 0.3s ease; border: none; cursor: pointer; text-align: center;
+            position: relative; z-index: 3;
+        }
+        .btn:hover { background-color: #4a32b5; transform: translateY(-2px); }
+        .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: var(--white); }
+
+        /* --- ГЛАВНЫЙ ЭКРАН --- */
+        .hero { padding: 120px 0 140px 0; text-align: center; }
+        .hero h1 span { color: var(--primary); }
+        .hero p { font-size: 1.3rem; max-width: 700px; margin: 0 auto 2rem auto; color: var(--text-dark); }
+
+        /* --- КАРТОЧКИ --- */
+        .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; position: relative; z-index: 1; }
+        .card { background: var(--white); padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); transition: transform 0.3s; position: relative; z-index: 2; }
+        .card:hover { transform: translateY(-5px); }
+
+        /* --- БЛОК ОБ АВТОРЕ --- */
+        .author-block { display: grid; grid-template-columns: 1fr 1.2fr; gap: 50px; align-items: start; background: var(--white); border-radius: 30px; padding: 50px; box-shadow: 0 10px 40px rgba(91, 63, 214, 0.08); position: relative; z-index: 1; }
+        .author-photo-placeholder { width: 100%; height: 400px; background: var(--primary-light); border-radius: 20px; display: flex; justify-content: center; align-items: center; color: var(--primary); font-size: 1.2rem; text-align: center; padding: 20px; position: sticky; top: 160px; }
+
+        /* --- АККОРДЕОН --- */
+        details { background: var(--white); border-radius: 15px; margin-bottom: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.03); overflow: hidden; transition: all 0.3s ease; position: relative; z-index: 2; }
+        details[open] { box-shadow: 0 8px 25px rgba(91, 63, 214, 0.1); }
+        summary { padding: 25px; cursor: pointer; font-weight: bold; font-size: 1.2rem; color: var(--primary); list-style: none; display: flex; justify-content: space-between; align-items: center; transition: background 0.3s; }
+        summary:hover { background: var(--primary-light); }
+        summary::after { content: '+'; font-size: 1.8rem; font-weight: normal; color: var(--primary); transition: transform 0.3s; }
+        details[open] summary::after { content: '−'; transform: rotate(180deg); }
+        .details-content { padding: 0 25px 25px 25px; border-top: 1px solid #eee; margin-top: 0; padding-top: 20px; }
+
+        .timeline { margin-top: 20px; border-left: 3px solid var(--primary); padding-left: 20px; }
+        .timeline-item { margin-bottom: 15px; position: relative; }
+        .timeline-item::before { content: ''; position: absolute; left: -26.5px; top: 6px; width: 10px; height: 10px; background: var(--primary); border-radius: 50%; }
+
+        .styled-list { list-style: none; padding: 0; }
+        .styled-list li { position: relative; padding-left: 30px; margin-bottom: 10px; color: var(--text-gray); font-size: 1.1rem; }
+        .styled-list li::before { content: '✓'; position: absolute; left: 0; color: var(--primary); font-weight: bold; }
+
+        footer { background: #4A4A4A; color: var(--white); padding: 50px 0; text-align: center; }
+        footer p { color: #E0E0E0; margin-bottom: 5px; }
+
+        @media (max-width: 900px) {
+            .author-block { grid-template-columns: 1fr; padding: 30px; }
+            .author-photo-placeholder { height: 300px; position: relative; top: 0; }
+        }
+        @media (max-width: 768px) {
+            .hero { padding: 80px 0 100px 0; }
+            section { padding: 50px 0; }
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            .card { padding: 25px; }
+            .grid-cards { grid-template-columns: 1fr; }
+            summary { padding: 20px; font-size: 1.1rem; }
+            .shape-circle { width: 200px; height: 200px; }
+            .shape-circle-filled { width: 150px; height: 150px; }
+            .shape-triangle-filled { border-left-width: 80px; border-right-width: 80px; border-bottom-width: 130px; }
+            .shape-square-filled { width: 80px; height: 80px; }
+        }
+
+               /* --- КАРУСЕЛЬ С ТОЧКАМИ --- */
+        .slider {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 40px auto 0;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            background: var(--white);
+        }
+
+        .slider input {
+            display: none; /* Скрываем сами радиокнопки */
+        }
+
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            width: 100%;
+            height: 500px; /* Высота окна карусели */
+        }
+
+        .slide-content {
+            min-width: 100%;
+            height: 100%;
+        }
+
+        .slide-content img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Навигация (кружочки) */
+        .navigation {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 10px 15px;
+            border-radius: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .navigation label {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ccc;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .navigation label:hover {
+            background: var(--text-gray);
+        }
+
+        /* Активный кружок */
+        #slide1:checked ~ .navigation label[for="slide1"],
+        #slide2:checked ~ .navigation label[for="slide2"],
+        #slide3:checked ~ .navigation label[for="slide3"],
+        #slide4:checked ~ .navigation label[for="slide4"],
+        #slide5:checked ~ .navigation label[for="slide5"],
+        #slide6:checked ~ .navigation label[for="slide6"],
+        #slide7:checked ~ .navigation label[for="slide7"],
+        #slide8:checked ~ .navigation label[for="slide8"] {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+
+        /* Движение слайдов */
+        #slide1:checked ~ .slides { transform: translateX(0%); }
+        #slide2:checked ~ .slides { transform: translateX(-100%); }
+        #slide3:checked ~ .slides { transform: translateX(-200%); }
+        #slide4:checked ~ .slides { transform: translateX(-300%); }
+        #slide5:checked ~ .slides { transform: translateX(-400%); }
+        #slide6:checked ~ .slides { transform: translateX(-500%); }
+        #slide7:checked ~ .slides { transform: translateX(-600%); }
+        #slide8:checked ~ .slides { transform: translateX(-600%); }
+
+
+    </style>
+</head>
+<body id="top" class="math-bg">
+
+    <!-- ШАПКА -->
+    <header>
+        <div class="container header-inner">
+            <a href="#top" style="text-decoration: none;">
+                <svg class="logo-svg" viewBox="0 0 3200 1355" xmlns="http://www.w3.org/2000/svg">
+                  <g transform="translate(380, 300) scale(0.6, 0.5)">
+                    <path d="M281.72 624.82 L256.52 788.79 C243.61 850.15 224.94 913.42 205.88 974.64 Q186.83 1035.86 136.98 1122.46 L78.8 1197.2 C-12.07 1297.4 161.87 1410.01 234.76 1276.37 C271.19 1211.43 289.12 1119.76 309.91 1032.28 C327.34 940.99 341.84 851.52 354.33 763.31 Q364.43 677.3 369.09 625.98 L582 630.41 L502.93 1033.72 C456.96 1214.28 497.32 1330.14 637.63 1338.1 C745.51 1339.48 808.5 1282.67 810.81 1172.5 C767.73 1220.2 722.61 1224.44 693.39 1213.27 C658.97 1201.99 627.61 1172.87 633.09 1066.07 Q632.1 962.59 650.03 815.02 L669.14 627.38 C815.36 600.49 895.61 556.48 933.12 435.18 C895.59 439.39 778.95 486.47 562.93 472.26 Q388.55 454.33 295.43 465.51 C161.83 488.21 69.39 586.65 17.5 726.66 C99.58 666.15 185.16 620.74 281.72 624.82 Z" fill="none" stroke="#5B3FD6" stroke-linecap="round" stroke-linejoin="round" stroke-width="45" />
+                    <ellipse transform="matrix(0.98510849419419, -0.171933867130521, -3.21460116846131e-17, 1.01511661496533, 523.598567642382, 203.481894457723)" cx="0" cy="0" rx="136.6" ry="155.67" fill="none" stroke="#5B3FD6" stroke-linecap="round" stroke-linejoin="round" stroke-width="45" />
+                  </g>
+                  <g transform="translate(1000, 0)">
+                    <text x="0" y="750" font-family="'Bookman Old Style', 'Bookman', 'Georgia', serif" font-size="320" font-weight="bold" fill="#1A1721" letter-spacing="0">Принципия</text>
+                    <line x1="10" y1="840" x2="2050" y2="840" stroke="#5B3FD6" stroke-width="12" stroke-linecap="round" />
+                    <text x="100" y="945" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, serif" font-size="72" fill="#6B6875" letter-spacing="24">СТУДИЯ МАТЕМАТИКИ И ЛОГИКИ</text>
+                  </g>
+                </svg>
+            </a>
+            <a href="#contacts" class="btn btn-outline" style="padding: 10px 20px; font-size: 1rem; white-space: nowrap; margin-left: 20px;">Записаться</a>
+        </div>
+    </header>
+
+   <!-- ГЛАВНЫЙ ЭКРАН (С ФИГУРАМИ) -->
+    <section class="hero">
+        <!-- Контурный круг справа (уже был) -->
+        <div class="math-shape shape-circle" style="top: 10%; right: -50px;"></div>
+        
+        <!-- Контурный треугольник через SVG -->
+        <svg class="math-shape" style="bottom: 20%; left: -30px; transform: rotate(15deg); width: 200px; height: 160px; opacity: 0.08;" viewBox="0 0 200 160">
+            <polygon points="100,0 200,160 0,160" fill="none" stroke="#5B3FD6" stroke-width="4" stroke-linejoin="round" />
+        </svg>
+        
+        <!-- Закрашенный круг справа -->
+        <div class="math-shape shape-circle-filled" style="bottom: 10%; right: 5%;"></div>
+        
+        <!-- Верхний закрашенный треугольник слева -->
+        <div class="math-shape shape-triangle-filled" style="top: 5%; left: -20px; transform: rotate(-25deg);"></div>
+        
+        <!-- Закрашенный квадрат -->
+        <div class="math-shape shape-square-filled" style="bottom: 40%; left: 10%; transform: rotate(15deg);"></div>
+
+        <!-- НОВЫЙ: Контурный круг под квадратом (уменьшен и сдвинут влево) -->
+        <div class="math-shape shape-circle" style="bottom: 10%; left: 15%; width: 180px; height: 180px;"></div>
+
+        <div class="container">
+            <h1>Развиваем мышление.<br><span>Открываем математику.</span></h1>
+            <p>Авторская студия математики и логики в Твери для детей 1–5 классов.<br>Занимательная математика, олимпиадные задачи, логические игры и головоломки.</p>
+            <a href="#contacts" class="btn">Записаться на пробное занятие</a>
+        </div>
+    </section>
+
+    <!-- ОБ АВТОРЕ -->
+    <section id="about">
+        <div class="container">
+            <div class="author-block">
+                <img src="director.jpg" alt="Екатерина Лебедева" style="width: 100%; height: auto; border-radius: 20px; object-fit: cover; box-shadow: 0 10px 30px rgba(0,0,0,0.1); position: sticky; top: 160px;">
+                <div>
+                    <h2>Руководитель студии</h2>
+                    <p>Екатерина Сергеевна Лебедева, <br> кандидат физико-математических наук</p>
+
+                    <details style="margin-top: 20px;">
+                        <summary>Мой путь в математику</summary>
+                        <div class="details-content">
+                            <p>В старшей школе, будучи отличницей по математике, я впервые попробовала участвовать в олимпиаде и смогла решить лишь одну задачу. Для меня это стало большим потрясением. Истинную причину трудностей я поняла много лет спустя: школьные занятия дают важные знания и учат применять алгоритмы, а олимпиадные задачи требуют ещё и умения самостоятельно анализировать условие, искать нестандартные ходы и объяснять свои рассуждения. В мои школьные годы мне не хватало знакомства с математикой за рамками учебника и возможности заниматься в математическом кружке.</p>
+                            <p>Получив образование в области математики и логики и опыт преподавания в Австралийском национальном университете, я вернулась в Тверь и решила создать место, где дети смогут познакомиться с такой математикой.</p>
+                            <p>Мне хочется, чтобы ребята не боялись сложных задач, учились рассуждать и открывали для себя радость самостоятельного решения. Так появилась «Принципия».</p>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary>Образование и научная деятельность</summary>
+                        <div class="details-content">
+                            <div class="timeline">
+                                <div class="timeline-item"><strong>2000–2005:</strong> Дипломы бакалавра и специалиста по прикладной математике и кибернетике, Тверской государственный университет (ТвГУ, Тверь).</div>
+                                <div class="timeline-item"><strong>2005-2007:</strong> Магистратура по логике, Свободный университет Больцано (FUB, Италия) и Технический университет Вены (TU-Wien, Австрия).</div>
+                                <div class="timeline-item"><strong>2012:</strong> Степень кандидата физико-математических наук (PhD), Университет Лотарингии (UL, Нанси, Франция). </div>
+                                <div class="timeline-item"><strong>2013:</strong>  Лауреат международной премии <a href="https://www.folli.info/bethpastwinners.shtml" target="_blank" rel="noopener noreferrer" style="color: var(--primary); text-decoration: underline;">E.W. Beth Award</a> - ежегодной награды за лучшую в мире  диссертацию по логике, языку и информации.</div>
+                                <div class="timeline-item"><strong>2017–2022:</strong> Научная деятельность и преподавание в Австралийском национальном университете (ANU, Канберра, Австралия).</div>
+                            </div>
+                        </div>
+                    </details>
+                    <details>
+                    <summary>Немного личного</summary>
+                        <div class="details-content">
+                            <p>Я — мама четверых детей. Материнство помогает мне смотреть на занятия ещё и глазами родителя: мне важно, чтобы ребёнку было интересно, чтобы его слышали и поддерживали, а трудная задача становилась поводом подумать, а не причиной бояться ошибки.</p>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary>Откуда название «Принципия»?</summary>
+                        <div class="details-content">
+                            <p>Название <em>Principia</em> — это отсылка к двум фундаментальным научным трудам:</p>
+                            <ul class="styled-list">
+                                <li><strong>«Philosophiæ Naturalis Principia Mathematica»</strong> (1687 г.) — труд Исаака Ньютона, в котором он сформулировал закон всемирного тяготения и три закона движения.</li>
+                                <li><strong>«Principia Mathematica»</strong> (1910–1913 гг.) — трехтомный труд по логике и философии математики Альфреда Норта Уайтхеда и Бертрана Рассела.</li>
+                            </ul>
+                            <p style="margin-top: 10px;"> Латинское слово «Principia» означает «начала», «принципы», «основы».</p>
+                            <p style="margin-top: 10px;"> Ударение ставится на вторую букву "и": Принци́пия.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- НАША АТМОСФЕРА (КАРУСЕЛЬ) -->
+        <!-- НАША АТМОСФЕРА (КАРУСЕЛЬ С ТОЧКАМИ) -->
+    <section id="gallery" style="background: var(--bg-light);">
+        <div class="container">
+            <h2 style="text-align: center;">Наша атмосфера</h2>
+            
+            <div class="slider">
+                <!-- Радиокнопки для переключения (они скрыты) -->
+                <input type="radio" name="slider" id="slide1" checked>
+                <input type="radio" name="slider" id="slide2">
+                <input type="radio" name="slider" id="slide3">
+                <input type="radio" name="slider" id="slide4">
+                <input type="radio" name="slider" id="slide5">
+                <input type="radio" name="slider" id="slide6">
+                <input type="radio" name="slider" id="slide7">
+                
+                <!-- Сами слайды -->
+                <div class="slides">
+                    <div class="slide-content">
+                        <img src="photo1.jpg" alt="Занятие в студии Принципия">
+                    </div>
+                    <div class="slide-content">
+                        <img src="photo2.jpg" alt="Магнитные доски на занятии">
+                    </div>
+                    <div class="slide-content">
+                        <img src="photo3.jpg" alt="Логические игры и головоломки">
+                    </div>
+                    <div class="slide-content">
+                        <img src="photo4.jpg" alt="Групповая работа">
+                    </div>
+                    <div class="slide-content">
+                        <img src="photo5.jpg" alt="Настольные математические игры">
+                    </div>
+                    <div class="slide-content">
+                        <img src="photo6.jpg" alt="Работа с планшетами">
+                    </div>
+                    <div class="slide-content">
+                        <img src="photo7.jpg" alt="Увлекательное занятие">
+                    </div>
+                </div>
+                
+                <!-- Навигация (кружочки) -->
+                <div class="navigation">
+                    <label for="slide1"></label>
+                    <label for="slide2"></label>
+                    <label for="slide3"></label>
+                    <label for="slide4"></label>
+                    <label for="slide5"></label>
+                    <label for="slide6"></label>
+                    <label for="slide7"></label>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- НАШ ПОДХОД И ОСНАЩЕНИЕ -->
+    <section id="approach" style="background: var(--white);">
+        <div class="container">
+            <h2 style="text-align: center;">Как проходят занятия</h2>
+            <div style="max-width: 800px; margin: 40px auto 0;">
+                <details>
+                    <summary>Учимся рассуждать и объяснять</summary>
+                    <div class="details-content">
+                        <p>На занятиях важно не только найти ответ, но и понять, почему решение работает. Дети предлагают свои идеи, сравнивают разные способы, учатся обосновывать свою точку зрения и внимательно слушать других.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Играем, исследуем, открываем</summary>
+                    <div class="details-content">
+                        <p>Используем логические игры, головоломки, геометрические конструкторы и наглядные материалы. Они помогают исследовать закономерности, развивать пространственное мышление и увидеть математику с разных сторон.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Учитываем темп и подготовку ребёнка</summary>
+                    <div class="details-content">
+                        <p>Подбираем задачи с учётом возраста и уровня подготовки. Поддерживаем попытки и обсуждаем ошибки: они помогают разобраться в задаче и найти другой путь к решению.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Методическая база</summary>
+                    <div class="details-content">
+                        <p>Мы опираемся на традиции математических кружков Москвы и Санкт-Петербурга, используем проверенные методические материалы и учитываем современные подходы к олимпиадной математике.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Игры, пособия и библиотека</summary>
+                    <div class="details-content">
+                        <p><strong>Логические игры и головоломки:</strong> индивидуальные игры на развитие логики и пространственного мышления.</p>
+                        <p><strong>Геометрические и наглядные материалы:</strong> танграм, мозаики, магнитные кубики и конструкторы.</p>
+                        <p><strong>Математические настольные игры:</strong> игры на счёт, стратегию, закономерности и математическую смекалку.</p>
+                        <p><strong>Пособия и библиотека:</strong> материалы авторов и издательств, работающих в области математического образования, а также научно-популярные книги для детей.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- ДЛЯ КОГО -->
+    <section id="for-whom" style="background: var(--white);">
+        <div class="container">
+            <h2 style="text-align: center;">Олимпиадная математика</h2>
+            <div style="max-width: 800px; margin: 40px auto 0;">
+                <details>
+                    <summary>Кто может заниматься олимпиадной математикой?</summary>
+                    <div class="details-content">
+                        <p>Все, кто хочет развивать математические и логические способности. Наши занятия рассчитаны на детей с разным уровнем подготовки. Мы тщательно отбираем задачи так, чтобы каждый ребенок смог проявиться и гордиться своими достижениями. Работа в математическом кружке построена в форме взаимодействия, дети предлагают свои идеи и любая идея приветствуется! </p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Чем олимпиадная математика отличается от школьной?</summary>
+                    <div class="details-content">
+                        <p>Школьная математика даёт необходимые понятия и учит работать с алгоритмами. На занятиях кружка дети применяют знания в нестандартных ситуациях: анализируют условия, ищут разные способы решения, замечают закономерности и объясняют свои рассуждения.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Мой ребенок знаком только со школьной математикой. Не будет ли ему слишком сложно?</summary>
+                    <div class="details-content">
+                        <p>Нет, специальная подготовка и опыт участия в олимпиадах не обязательны. Для многих задач достаточно внимательности, логики и умения рассуждать. Задачи подбираются с учётом возраста и подготовки ребёнка; мы постепенно осваиваем новые идеи и способы решения.</p>
+                    </div>
+                </details>
+                <!-- 
+                <details>
+                    <summary>Ребенок хорошо учится, но не проявляет интереса к математике. Стоит ли пробовать?</summary>
+                    <div class="details-content">
+                        <p>Да, стоит. Часто интерес появляется именно тогда, когда ребенок сталкивается с задачами, которые требуют размышлений, а не механических действий. Возможно, ему просто не хватает «вызова» или игрового формата, который мы предлагаем.</p>
+                    </div>
+                </details>
+                -->
+                <details>
+                    <summary>Есть ли домашние задания?</summary>
+                    <div class="details-content">
+                        <p>В классическом школьном формате — нет. Для школьников помладше (1 и 2 классы), мы можем предложить нестандартные задачи на логику, которые будет интересно решать всей семьей. Они не обязательны к выполнению, но помогают поддержать интерес к математике. Для школьников постарше (от 3 класса), при занятиях в формате традиционных математических кружков, детям будет необходимо подумать над задачами до или после занятий.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- РАСПИСАНИЕ И ЦЕНЫ -->
+    <section id="schedule">
+        <div class="container">
+            <h2 style="text-align: center;">Расписание и цены</h2>
+            <p style="text-align: center; margin-bottom: 40px;">Пробные занятия доступны уже сейчас. С января 2027 года мы запускаем основные группы. С начала программы вы сможете приобрести абонемент — это выгоднее, чем платить за каждое занятие отдельно. Актуальные цены на абонементы смотрите в нашей группе ВК. Расписание занятий согласуем с участниками.</p>
+            <div class="grid-cards">
+                <div class="card">
+                    <h3>1 класс</h3>
+                    <h3>Занимательная математика</h3>
+                    <p><strong>Старт программы:</strong> январь 2027 года</p>
+                    <p><strong>Длительность:</strong> 45 минут</p>
+                    <p><strong>Группа:</strong> до 10 человек</p>
+                    <p><strong>Стоимость:</strong> 700 ₽ за занятие</p>
+                    <p><strong>Первое пробное занятие:</strong> 350 ₽ (скидка 50%)</p>
+                    <p>Пробные занятия доступны уже сейчас. Основная программа и абонементы стартуют в январе 2027 года.</p>
+                </div>
+                <div class="card">
+                    <h3> 2-4 классы</h3>                                        
+                    <h3> Олимпиадная математика</h3>
+                    <p><strong>Старт программы:</strong> январь 2027 года</p>
+                    <p><strong>Длительность:</strong> 60 минут</p> 
+                    <p><strong>Группа:</strong> до 10 человек</p>
+                    <p><strong>Стоимость:</strong> 800 ₽ за занятие </p>
+                    <p><strong>Первое пробное занятие:</strong> 400 ₽ (скидка 50%)</p>
+                    <p>Пробные занятия доступны уже сейчас. Основная программа и абонементы стартуют в январе 2027 года.</p>
+                 </div>
+                 <div class="card">
+                    <h3> 5 класс</h3>
+                    <h3> Олимпиадная математика</h3>
+                    <p><strong>Старт программы:</strong> январь 2027 года</p>
+                    <p><strong>Длительность:</strong> 90 минут</p> 
+                    <p><strong>Группа:</strong> до 10 человек</p>
+                    <p><strong>Стоимость:</strong> 1200 ₽ за занятие </p>
+                    <p><strong>Первое пробное занятие:</strong> 600 ₽ (скидка 50%)</p>
+                    <p>Пробные занятия доступны уже сейчас. Основная программа и абонементы стартуют в январе 2027 года.</p>
+                </div>
+                <div class="card" style="border: 2px solid var(--primary);">
+                    <h3>Пробные занятия</h3>
+                    <p>Первое занятие — со скидкой 50%.</p>
+                    <p><strong>1 класс:</strong> 350 ₽; </p> 
+                    <p> <strong>2–4 классы:</strong> 400 ₽; </p>
+                    <p> <strong>5 класс:</strong> 600 ₽.</p>
+                    <p>Пробные занятия для всех возрастных групп доступны уже сейчас. Основные занятия по олимпиадной математике и абонементы начнутся в январе 2027 года.</p>
+                    <a href="#contacts" class="btn" style="margin-top: 15px; width: 100%;">Записаться</a>
+                </div>
+                <div class="card">
+                    <h3>Математическая игротека</h3>
+                    <p><strong>Когда:</strong> Суббота 14:00 – 17:00 (3 часа)</p>
+                    <p><strong>Группа:</strong> до 10 человек</p>
+                    <p><strong>Цена:</strong> 700 ₽ за встречу</p>
+                    <p>Погружение в увлекательный мир математики через настольные игры, головоломки.</p>
+                    <p><strong>Предварительная запись обязательна.</strong></p>
+                </div>
+                <div class="card" >
+                    <h3>Скидки</h3>
+                    <!-- <p><strong>Скидка на второго ребенка</strong> </p> -->
+                    <p> <strong>Второй и последующий ребенок из одной семьи</strong>: 10%,  применяется к занятиям с меньшей или такой же стоимостью. </p>
+                    <!-- <p><strong>Для многодетных семей</strong> </p> -->
+                    <p><strong>Многодетные семьи:</strong>  10% для каждого ребенка.</p>
+                    <p>Cкидки не суммируются между собой.</p>
+                </div>
+            </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" style="background: var(--white);">
+        <div class="container">
+            <h2 style="text-align: center;">Часто задаваемые вопросы</h2>
+            <div style="max-width: 800px; margin: 40px auto 0;">
+                <details>
+                    <summary>Что взять с собой на занятие?</summary>
+                    <div class="details-content">
+                        <p>Сменную обувь и бутылочку с водой. Толстую тетрадь в клетку. Папку, куда ребенок будет складывать распечатанные материалы.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Нужно ли покупать учебники и рабочие тетради?</summary>
+                    <div class="details-content">
+                        <p>Для младшеклассников мы порекомендуем пособие. Оно поможет ребенку наглядно видеть свое движение вперед. Остальные необходимые материалы (рабочие листы, игры, головоломки) мы предоставляем. Для ребят 4 класса и выше мы полностью предоставляем материал.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Что если ребенок пропустил занятие?</summary>
+                    <div class="details-content">
+                        <p>Занятия по олимпиадной математике начнутся в январе 2027 года, и с самого начала программы можно будет приобрести абонемент. Стоимость занятия в составе абонемента указана в разделе «Расписание и цены». Условия переноса пропущенных занятий будут сообщаться при записи на программу.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Можно ли прийти на пробное занятие?</summary>
+                    <div class="details-content">
+                        <p>Да! Пробные занятия доступны уже сейчас для всех возрастных групп. На первое занятие действует скидка 50%. Основная программа по олимпиадной математике начнётся в январе 2027 года.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section id="contacts" class="math-bg" style="background-color: var(--white); border-top: 4px solid var(--primary); text-align: center;">
+        <div class="container">
+            <h2>Контакты и запись</h2>
+            <p style="margin-bottom: 30px;">Вы можете связаться со мной любым удобным способом. Буду рада ответить на вопросы.</p>
+            
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <a href="https://vk.ru/principia_tver" class="btn" target="_blank" rel="noopener noreferrer">Написать в ВКонтакте</a>
+            </div>
+
+            <div style="margin-top: 40px; font-size: 1.1rem;">
+                <p style="color: var(--text-dark);"><strong>Телефон:</strong> <a href="tel:+79040182040" style="color: var(--primary); text-decoration: none;">+7 904 018-20-40</a></p>
+                <p style="color: var(--text-dark);"><strong>Адрес:</strong> г. Тверь, ул. Мусоргского, д. 12, кабинет 314/1, 3 этаж</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <div class="container">
+            <p>© 2026 Студия математики и логики «Принципия».</p>
+            <p>Автор и руководитель: Екатерина Лебедева.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
